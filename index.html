@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberZone Gamer Store</title>
+
+<style>
+/* ------------------------------
+   ESTILOS BASE Y FONDO
+--------------------------------*/
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:"Poppins",sans-serif;
+    background:radial-gradient(circle at top,#1a1a3a 0,#050509 45%,#000 100%);
+    color:#fff;
+    min-height:100vh;
+}
+
+/* Fondo glow animado */
+.bg-glow{
+    position:fixed;inset:0;pointer-events:none;z-index:-1;
+    background:
+        radial-gradient(circle at 10% 20%,rgba(0,234,255,.18)0,transparent 45%),
+        radial-gradient(circle at 80% 10%,rgba(255,0,153,.18)0,transparent 45%),
+        radial-gradient(circle at 50% 80%,rgba(0,255,157,.18)0,transparent 45%);
+    animation:pulseGlow 10s ease-in-out infinite alternate;
+}
+@keyframes pulseGlow{
+    from{filter:blur(0);opacity:.7}
+    to{filter:blur(4px);opacity:1}
+}
+
+/* ------------------------------
+   NAVBAR
+--------------------------------*/
+header{
+    background:rgba(5,5,15,.9);
+    border-bottom:1px solid #00eaff55;
+    backdrop-filter:blur(10px);
+    position:sticky;top:0;z-index:10;
+}
+.nav{
+    max-width:1200px;margin:auto;padding:15px 20px;
+    display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+    font-size:1.4rem;font-weight:700;letter-spacing:2px;
+    color:#00eaff;text-transform:uppercase;
+}
+.nav-links{
+    display:flex;gap:18px;font-size:.95rem;
+}
+.nav-links a{
+    color:#ccc;text-decoration:none;position:relative;padding-bottom:3px;
+}
+.nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:2px;
+    background:linear-gradient(90deg,#00eaff,#ff0099);
+    transition:.3s;
+}
+.nav-links a:hover::after{width:100%}
+
+/* ------------------------------
+   HERO
+--------------------------------*/
+.hero{
+    max-width:1200px;margin:30px auto;padding:20px;
+    display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;
+}
+.hero-text h1{font-size:2.4rem;margin-bottom:10px}
+.gradient-text{
+    background:linear-gradient(90deg,#00eaff,#ff0099);
+    -webkit-background-clip:text;color:transparent;
+}
+.hero-text p{color:#ccc;margin-bottom:18px;max-width:480px}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.badge{
+    padding:6px 12px;border-radius:999px;border:1px solid #00eaff55;
+    font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:#9ffcff;
+}
+.btn-primary,.btn-ghost{
+    padding:10px 18px;border-radius:999px;border:none;cursor:pointer;
+    font-weight:600;font-size:.95rem;text-decoration:none;
+}
+.btn-primary{
+    background:linear-gradient(90deg,#00eaff,#0aff9d);
+    color:#000;box-shadow:0 0 18px #00eaff55;
+}
+.btn-ghost{
+    background:transparent;color:#fff;border:1px solid #ffffff33;
+}
+
+/* ------------------------------
+   PRODUCTOS
+--------------------------------*/
+.container{max-width:1200px;margin:auto;padding:10px 20px 40px}
+.section-title{display:flex;justify-content:space-between;margin:25px 0 15px}
+.products{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:22px;
+}
+.product{
+    background:rgba(10,10,20,.95);padding:16px;border-radius:14px;
+    border:1px solid #00eaff22;box-shadow:0 0 18px #000;transition:.3s;
+}
+.product img{width:100%;border-radius:10px;margin-bottom:10px}
+.product h3{font-size:1.05rem;margin-bottom:4px;color:#e9f9ff}
+.product p{font-size:.85rem;color:#b5b5b5;margin-bottom:8px;min-height:34px}
+.product-meta{display:flex;justify-content:space-between;margin-bottom:10px}
+.price{color:#0aff9d;font-weight:600}
+.tag{
+    padding:3px 8px;border-radius:999px;border:1px solid #ff009955;
+    font-size:.7rem;color:#ff7ad6;text-transform:uppercase;
+}
+.btn-buy{
+    width:100%;padding:9px 0;border-radius:999px;border:none;cursor:pointer;
+    font-weight:600;font-size:.9rem;
+    background:linear-gradient(90deg,#00eaff,#ff0099);
+    color:#000;box-shadow:0 0 15px #00eaff55;
+}
+
+/* ------------------------------
+   CARRITO PRO
+--------------------------------*/
+.cart{
+    position:fixed;top:0;right:-380px;width:380px;height:100vh;
+    background:#0a0a15;border-left:2px solid #00eaff55;
+    box-shadow:-5px 0 20px #000;padding:20px;transition:.4s;
+    z-index:9999;display:flex;flex-direction:column;
+}
+.cart.open{right:0}
+.cart h2{margin-bottom:15px;color:#00eaff}
+#cart-items{flex:1;overflow-y:auto}
+.cart-item{
+    display:flex;justify-content:space-between;align-items:center;
+    background:#111827;padding:10px;border-radius:8px;margin-bottom:10px;
+}
+.cart-item-controls{
+    display:flex;align-items:center;gap:6px;
+}
+.qty-btn{
+    background:#00eaff;border:none;color:#000;font-weight:bold;
+    width:24px;height:24px;border-radius:4px;cursor:pointer;
+}
+.remove-btn{
+    background:#ff0066;border:none;color:#fff;font-weight:bold;
+    padding:4px 8px;border-radius:4px;cursor:pointer;
+}
+.cart-footer{border-top:1px solid #00eaff33;padding-top:10px}
+.btn-checkout{
+    width:100%;padding:10px;background:linear-gradient(90deg,#00eaff,#ff0099);
+    border:none;border-radius:8px;font-weight:bold;cursor:pointer;color:#000;
+}
+
+/* Botón flotante */
+.cart-btn{
+    position:fixed;bottom:25px;right:25px;background:#00eaff;color:#000;
+    padding:12px 18px;border-radius:50px;font-weight:bold;cursor:pointer;
+    box-shadow:0 0 15px #00eaffaa;z-index:9999;display:flex;gap:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+
+<header>
+    <nav class="nav">
+        <div class="logo">CYBERZONE</div>
+        <div class="nav-links">
+            <a href="#productos">Productos</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <h1><span class="gradient-text">Arma tu setup</span> como un trailer de juego</h1>
+        <p>Periféricos, audio, sillas y más. Todo para un setup de otro nivel.</p>
+
+        <div class="hero-badges">
+            <div class="badge">RGB total</div>
+            <div class="badge">Calidad PRO</div>
+            <div class="badge">Envíos rápidos</div>
+        </div>
+
+        <a href="#productos" class="btn-primary">Ver productos</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.pexels.com/photos/9072385/pexels-photo-9072385.jpeg?auto=compress&cs=tinysrgb&w=800" style="width:100%;border-radius:18px;">
+    </div>
+</section>
+
+<!-- PRODUCTOS -->
+<main class="container" id="productos">
+    <div class="section-title">
+        <h2>Productos Gamer</h2>
+        <span>Destacados del mes</span>
+    </div>
+
+    <div class="products">
+
+        <article class="product">
+            <img src="https://images.pexels.com/photos/9072399/pexels-photo-9072399.jpeg?auto=compress&cs=tinysrgb&w=800">
+            <h3>Teclado Mecánico RGB Phantom</h3>
+            <p>Switches táctiles y chasis metálico.</p>
+            <div class="product-meta">
+                <span class="price">$79.99</span>
+                <span class="tag">Nuevo</span>
+            </div>
+            <button class="btn-buy" onclick="addToCart('Teclado Mecánico RGB Phantom',79.99)">Comprar</button>
+        </article>
+
+        <article class="product">
+            <img src="https://images.pexels.com/photos/9072386/pexels-photo-9072386.jpeg?auto=compress&cs=tinysrgb&w=800">
+            <h3>Mouse Gamer 16000 DPI Nova</h3>
+            <p>Sensor ultra preciso y 8 botones.</p>
+            <div class="product-meta">
+                <span class="price">$49.99</span>
+                <span class="tag">Pro</span>
+            </div>
+            <button class="btn-buy" onclick="addToCart('Mouse Gamer 16000 DPI Nova',49.99)">Comprar</button>
+        </article>
+
+        <article class="product">
+            <img src="https://images.pexels.com/photos/9072398/pexels-photo-9072398.jpeg?auto=compress&cs=tinysrgb&w=800">
+            <h3>Headset Surround 7.1 Eclipse</h3>
+            <p>Audio envolvente y micrófono premium.</p>
+            <div class="product-meta">
+                <span class="price">$89.99</span>
+                <span class="tag">Top</span>
+            </div>
+            <button class="btn-buy" onclick="addToCart('Headset Surround 7.1 Eclipse',89.99)">Comprar</button>
+        </article>
+
+        <article class="product">
+            <img src="https://images.pexels.com/photos/9072397/pexels-photo-9072397.jpeg?auto=compress&cs=tinysrgb&w=800">
+            <h3>Silla Gamer Titan XR</h3>
+            <p>Soporte lumbar y acabados premium.</p>
+            <div class="product-meta">
+                <span class="price">$229.99</span>
+                <span class="tag">Premium</span>
+            </div>
+            <button class="btn-buy" onclick="addToCart('Silla Gamer Titan XR',229.99)">Comprar</button>
+        </article>
+
+    </div>
+</main>
+
+<!-- CARRITO PRO -->
+<div id="cart" class="cart">
+    <h2>Carrito</h2>
+    <div id="cart-items"></div>
+
+    <div class="cart-footer">
+        <p>Total: <span id="cart-total">$0.00</span></p>
+        <button class="btn-checkout">Finalizar compra</button>
+    </div>
+</div>
+
+<!-- BOTÓN FLOTANTE -->
+<div id="cart-btn" class="cart-btn" onclick="toggleCart()">
+    🛒 <span id="cart-count">0</span>
+</div>
+
+<footer id="contacto">
+    © 2026 CyberZone Gamer Store — Diseñada por ROBLES
+</footer>
+
+<!-- AQUÍ VA EL JS PRO (PARTE 2) -->
+<script src="carrito-pro.js"></script>
+
+</body>
+</html>
